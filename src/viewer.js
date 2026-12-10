@@ -92,7 +92,8 @@ export function createViewer({ onClose, reducedMotion }) {
   function setCurrent(i) {
     current = Math.max(0, Math.min(LAST, i));
     const s = PAGES[current];
-    titleEn.textContent = s.title;
+    // the middle dot is set in the UI font (Gemini has no visible ·)
+    titleEn.replaceChildren(s.letter, Object.assign(document.createElement('span'), { className: 'dot', textContent: ' · ' }), s.en);
     titleJa.textContent = s.ja;
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === LAST;

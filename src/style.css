@@ -5,7 +5,7 @@
 }
 @font-face {
   font-family: 'Kaisei Decol';
-  src: url('/fonts/KaiseiDecol-Medium.ttf') format('truetype');
+  src: url('/fonts/KaiseiDecol-Medium-subset.woff2') format('woff2');
   font-weight: 500;
   font-display: swap;
 }
@@ -138,6 +138,7 @@ html, body {
   padding: max(10px, env(safe-area-inset-top)) var(--pad) 6px;
 }
 .viewer-top h2 { margin: 0; font-weight: normal; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.1; }
+.viewer-top h2 .dot { font-family: var(--ui); font-size: 0.6em; vertical-align: 0.15em; opacity: 0.6; }
 .viewer-top h2 .ja { font-size: 0.62em; margin-left: 0.25em; }
 
 .scroller {

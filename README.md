@@ -9,7 +9,7 @@ Built with Vite + vanilla JS + Three.js.
 | What | Where |
 | --- | --- |
 | Gemini font | `public/fonts/Gemini-Regular.otf` |
-| Kaisei Decol font | `public/fonts/KaiseiDecol-Medium.ttf` |
+| Kaisei Decol font | `public/fonts/KaiseiDecol-Medium-subset.woff2` (cut down to just the Japanese characters the site uses: 94 KB instead of 4.2 MB; re-run `pyftsubset` if you add snacks) |
 | Lexicon pages | `public/pages/a.webp` … `public/pages/z.webp` (7.75 × 10 in, portrait) |
 
 Until a page image exists, the viewer shows a simple placeholder page for that letter. Until the fonts exist, the site uses fallback fonts.

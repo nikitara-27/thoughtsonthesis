@@ -85,7 +85,7 @@ function createLayout() {
 function makeLabel(snack, maxAniso) {
   const S = 2; // supersample for crisp text
   const enSize = 46 * S;
-  const jaSize = 30 * S;
+  const jaSize = 32 * S;
   const padX = 26 * S;
   const padY = 14 * S;
   const gap = 4 * S;
@@ -124,7 +124,7 @@ function makeLabel(snack, maxAniso) {
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: true });
   const sprite = new THREE.Sprite(mat);
-  const worldH = 26; // label height in world units
+  const worldH = 30; // label height in world units
   sprite.scale.set((worldH * w) / h, worldH, 1);
   sprite.center.set(0.5, 0);
   sprite.renderOrder = 2;

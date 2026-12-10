@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Okashi: a web of snacks</title>
+    <meta name="claude:search" content="A 3D web of 26 Japanese snacks, A to Z, shown as pastel spheres joined by threads; snacks that are more alike sit closer together. Drag to orbit and tap a snack to open its page in a swipeable digital lexicon. A thesis companion site, like an interactive snack glossary or network graph." />
+    <meta name="description" content="Okashi お菓子 — a web of 26 Japanese snacks, A to Z. The digital companion to the thesis booklet “Thoughts on Thesis.”" />
+    <meta name="theme-color" content="#cfe6ec" />
+    <link rel="preload" href="./fonts/Gemini-Regular.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="./fonts/KaiseiDecol-Medium.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <main id="app">
+      <div id="stage" aria-hidden="true"></div>
+
+      <header class="title">
+        <h1><span class="en">Okashi</span> <span class="ja" lang="ja">お菓子</span></h1>
+        <p>26 snacks, A to Z · closer together = more alike</p>
+      </header>
+
+      <p class="hint" id="hint">drag to orbit · scroll to zoom · tap a snack to open its page</p>
+
+      <div class="fallback" id="fallback" hidden>
+        <p>This browser can’t show the 3D web, but the pages are all here.</p>
+        <button type="button" class="pill-btn" id="open-lexicon">open the lexicon</button>
+      </div>
+
+      <!-- Screen-reader / keyboard list of snacks (the 3D web is mouse/touch only) -->
+      <nav class="sr-only" aria-label="Snacks A to Z" id="sr-list"></nav>
+    </main>
+
+    <section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" tabindex="-1" hidden>
+      <div class="viewer-top">
+        <h2 id="viewer-title"><span class="en"></span> <span class="ja" lang="ja"></span></h2>
+        <button type="button" class="pill-btn" id="viewer-close">back to the web</button>
+      </div>
+      <div class="scroller" id="scroller" tabindex="-1"></div>
+      <div class="viewer-bottom">
+        <button type="button" class="arrow" id="prev" aria-label="Previous page">←</button>
+        <div class="az" id="az" role="group" aria-label="Jump to a letter"></div>
+        <button type="button" class="arrow" id="next" aria-label="Next page">→</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
